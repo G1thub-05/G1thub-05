@@ -1,0 +1,210 @@
+SWC            	  - Fast code transformation
+Oxc            	  - Fast code transformation
+Babel          	  - Flexible transformation and plugin execution
+React Compiler 	  - Automatic React optimization
+Rolldown & Rollup - Module bundling
+Vite           	  - Development and build management
+
+
+________________________________________________________________________________________________________________________________________________________________________________________________
+________________________________________________________________________________________________________________________________________________________________________________________________
+
+// SWC (Speedy Web Compiler) Purpose (Fast Code Transformation):
+   - Transform JSX and TypeScript into JavaScript
+   - Speed up development compilation
+   - Support React Fast Refresh
+   - Reduce code transformation time
+
+// OXC Purpose (High-Performance Code Transformation):
+   - Transform JSX and TypeScript into JavaScript
+   - Provide fast Rust-based code transformation
+   - Reduce development and build compilation time
+   - Integrate with modern Vite and Rolldown tooling
+
+// BABEL Purpose (Code Transformation and Plugin Execution):
+   - Transform modern JavaScript into compatible JavaScript
+   - Support JSX and TypeScript syntax transformation
+   - Execute React Compiler and other Babel plugins
+   - Provide flexible code transformation and customization
+
+// REACT COMPILER Purpose (Automatic Memoization):
+   - Reduce unnecessary component re-renders
+   - Avoid repeated calculations where possible
+   - Automatically memoize eligible values and functions
+   - Improve React runtime performance
+
+// ROLLUP Purpose (JavaScript Module Bundling) - Vite 7 standard bundler:
+   - Bundle JavaScript modules and dependencies
+   - Remove unused code through tree shaking
+   - Support code splitting and dynamic imports
+   - Generate optimized production bundles
+   - Support multiple output formats (ESM, CJS, UMD, IIFE)
+
+// ROLLDOWN Purpose (High-Performance Module Bundling) - Vite 8 standard bundler:
+   - Bundle JavaScript modules and dependencies
+   - Remove unused code through tree shaking
+   - Support code splitting and chunk optimization
+   - Improve production build performance
+
+// VITE Purpose (Frontend Development and Build Tool):
+   - Provide a fast development server
+   - Support Hot Module Replacement (HMR)
+   - Manage plugins and code transformation
+   - Generate optimized production builds
+
+________________________________________________________________________________________________________________________________________________________________________________________________
+________________________________________________________________________________________________________________________________________________________________________________________________
+
+npm install -D @vitejs/plugin-react-swc@latest vite-plugin-babel       # OPTION 1: SWC (for faster React JSX/TypeScript transformation) + BABEL (required to run React Compiler with SWC)
+npm install -D @vitejs/plugin-react @rolldown/plugin-babel             # OPTION 2: OXC + BABEL (required to run React Compiler with SWC)
+npm install -D @babel/core babel-plugin-react-compiler                 # COMMON: Install React Compiler for automatic memoization and unnecessary re-render optimization
+npm install tailwindcss@4 @tailwindcss/vite@4                          # Install Tailwind utility classes and Vite build.
+npm install -D dependencies-1 dependencies-2 dependencies-3 ...        # Alternatively, Install all required optimization dependencies
+npm list dependencies-1 dependencies-2 dependencies-3 ...              # Verify all installed optimization packages and their versions
+
+________________________________________________________________________________________________________________________________________________________________________________________________
+________________________________________________________________________________________________________________________________________________________________________________________________
+
+@import "tailwindcss";                                                 # TAILWIND CSS V4: Add in index.css
+@import "tw-animate-css";                                              # SHADCN UI ANIMATIONS: Add in index.css
+@import "shadcn/tailwind.css";                                         # SHADCN UI UTILITIES: Add in index.css
+@import "@fontsource-variable/geist";                                  # GEIST VARIABLE FONT: Add in index.css
+
+________________________________________________________________________________________________________________________________________________________________________________________________
+________________________________________________________________________________________________________________________________________________________________________________________________
+
+// VITE CONFIGURATION: https://vite.dev/config/ (React 19 + SWC + React Compiler + Shadcn UI)
+import { defineConfig } from 'vite'
+import tailwindcss from '@tailwindcss/vite'
+import { fileURLToPath, URL } from 'node:url'
+
+// OPTION 1: SWC + BABEL + REACT COMPILER
+import reactSWC from '@vitejs/plugin-react-swc'
+import viteBabel from 'vite-plugin-babel'
+
+// OPTION 2: OXC (Vite 8) + BABEL + REACT COMPILER
+import reactOXC, { reactCompilerPreset } from '@vitejs/plugin-react'
+import rolldownBabel from '@rolldown/plugin-babel'
+
+
+// SELECT COMPILER TYPE: 'swc' OR 'oxc'
+const COMPILER_TYPE = 'oxc'
+
+export default defineConfig({
+  plugins: [
+
+    // OPTION 1: SWC + BABEL + REACT COMPILER
+    ...(COMPILER_TYPE === 'swc' ? [
+
+      viteBabel({
+
+        enforce: 'pre',                                                // Execute React Compiler before normal transformations
+        filter: /[/\\]src[/\\].*\.[jt]sx?$/,                           // Apply compiler only to JS, JSX, TS and TSX files inside the src directory,Supports both Windows and Linux file paths
+        babelConfig: {
+          babelrc: false,                                              // Disable external .babelrc configuration to avoid unexpected configuration conflicts
+          configFile: false,                                           // Disable external babel.config.js configuration
+          parserOpts: {plugins: ['jsx', 'typescript']},                // Allow Babel to parse JSX and TypeScript syntax
+          plugins: [
+            ['babel-plugin-react-compiler',                            // Option 1: React Compiler with vite-plugin-babel (Must run first!)
+              {target: '19'}
+            ]
+          ],
+        }
+      }),
+      reactSWC()                                                       // SWC (SPEEDY WEB COMPILER): Faster development compilation
+    ] : []),
+
+
+    // OPTION 2: OXC + BABEL + REACT COMPILER
+    ...(COMPILER_TYPE === 'oxc' ? [
+      reactOXC(),
+      rolldownBabel({presets: [reactCompilerPreset()]})                // Option 2: Requires separate @rolldown/plugin-babel setup
+    ] : []),
+
+    tailwindcss()    // TAILWIND CSS V4 : Styling and shadcn UI support
+
+  ],
+
+
+  // PATH ALIAS (Simplified and Consistent Module Imports) - Map '@' to the project's src directory
+     - Replace long relative paths with short alias paths
+     - Simplify component and module imports
+     - Improve code readability and maintainability
+
+  resolve: {
+    alias: {
+      '@': fileURLToPath(
+        new URL('./src', import.meta.url)
+      )
+    }
+  }
+
+})
+
+________________________________________________________________________________________________________________________________________________________________________________________________
+________________________________________________________________________________________________________________________________________________________________________________________________
+
+npm install -D prettier prettier-plugin-tailwindcss                    # Automatically sort Tailwind classes
+// Create .prettierrc or .prettierrc.jsonc in Project root: Prettier Can Automatically arrange Tailwind classes in recommended order
+
+{
+  "plugins": ["prettier-plugin-tailwindcss"],   // Automatically sorts Tailwind CSS classes
+  "tailwindStylesheet": "./src/index.css",      // Main Tailwind CSS v4 stylesheet
+  "semi": false,                                // Removes unnecessary semicolons
+  "singleQuote": true,                          // Uses single quotes in JavaScript
+  "jsxSingleQuote": false,                      // Uses double quotes in JSX attributes
+  "tabWidth": 2,                                // Uses 2 spaces for indentation
+  "useTabs": false,                             // Uses spaces instead of tabs
+  "trailingComma": "all",                       // Adds trailing commas wherever supported
+  "printWidth": 100,                            // Preferred maximum line length
+  "arrowParens": "always",                      // Always wraps arrow function parameters in parentheses
+  "bracketSpacing": true,                       // Adds spaces inside object braces
+  "endOfLine": "lf"                             // Uses consistent LF line endings
+}
+
+________________________________________________________________________________________________________________________________________________________________________________________________
+________________________________________________________________________________________________________________________________________________________________________________________________
+// Create jsconfig.json in Root
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}
+
+// Example:
+Without alias: import { Button } from '../../components/ui/button'           # Relative Path (From Current file location)
+Without alias: import { Button } from 'C:/my-app/src/components/ui/button'   # Absolute Path (From Filesystem root)
+With alias:    import { Button } from '@/components/ui/button'               # Alias Path    (From Configured directory - src)
+
+npx shadcn@latest init                          # Install shadcn/ui
+npx shadcn@latest add button card input label   # Add Components from Shadcn
+
+________________________________________________________________________________________________________________________________________________________________________________________________
+________________________________________________________________________________________________________________________________________________________________________________________________
+
+git status                                                       # Displays modified, staged, and untracked files.
+git diff -- package-lock.json                                    # Check changes made in package-lock.json
+git diff -- src/components/views/RateApproval.tsx                # Check changes made in the RateApproval component
+
+git --no-pager diff -- package-lock.json                         # Display all package-lock.json changes without pagination
+git --no-pager diff -- src/components/views/RateApproval.tsx     # Display all RateApproval.tsx changes without pagination
+
+git diff                                                         # Check all unstaged changes in the project
+git diff --stat                                                  # Display a summary of modified files, insertions, and deletions instead of the complete code.
+
+git restore -- package-lock.json                                 # Discard unstaged changes in package-lock.json
+git restore -- src/components/views/RateApproval.tsx             # Discard unstaged changes in RateApproval.tsx
+git status                                                       # Check the current status of all files
+
+________________________________________________________________________________________________________________________________________________________________________________________________
+________________________________________________________________________________________________________________________________________________________________________________________________
+
+Remove-Item -Recurse -Force FolderName/FileName            	 # Delete the folder and all its files and subfolders, including hidden and read-only items
+Remove-Item -Recurse -Force FolderName/FileName -WhatIf   	 # Preview recursive folder deletion without actually deleting anything
+Remove-Item -Force FolderName/FileName                     	 # Delete the folder without explicitly enabling recursive deletion (may prompt for confirmation if not empty)
+Remove-Item -Force FolderName/FileName -WhatIf             	 # Preview folder deletion without actually deleting anything

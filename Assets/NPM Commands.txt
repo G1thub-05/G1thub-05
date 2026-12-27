@@ -1,0 +1,131 @@
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+// package.json
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+"scripts": {
+  "start": "node src/index.js",       // npm start        - Start the application normally
+  "dev": "vite",                      // npm run dev      - Start the Vite development server with HMR
+  "build": "vite build",              // npm run build    - Generate optimized production files in the dist folder
+  "preview": "vite preview",          // npm run preview  - Preview the production build locally
+  "lint": "oxlint",                   // npm run lint     - Detect code errors and linting issues
+  "lint:fix": "oxlint --fix",         // npm run lint:fix - Automatically fix supported linting issues
+  "hi": "node --watch src/index.js"   // npm run hi       - Run the Node.js application with automatic restart on file changes
+}
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+npm install -D oxlint                           # Install Oxlint
+npx oxlint --init                               # Generate configuration file
+npx oxlint                                      # Check code errors
+npx oxlint --fix                                # Automatically fix supported errors
+npx oxlint --version                            # Check version
+.oxlintrc.json                                  # Config file
+
+npm install -D eslint          	                # Install ESLint
+npm init @eslint/config@latest 			            # Generate configuration file
+npx eslint .                   			            # Check code errors
+npx eslint . --fix             			            # Automatically fix supported errors
+npx eslint --version                            # Check version
+eslint.config.js                                # Config file
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+Measure-Command { npx eslint . | Out-Host }     # Measure ESLint speed
+Measure-Command { npx oxlint | Out-Host }       # Measure Oxlint speed
+Measure-Command { npm run build | Out-Host }    # Measure total production build time
+powershell -NoProfile -Command "(Measure-Command { cmd /c 'npm run build' | Out-Host }).TotalSeconds"
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+// Syntax:
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+npm pkg set scripts.<script-name>="<command>"
+npm pkg get scripts.<script-name>
+npm pkg delete scripts.<script-name>
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+// NPM Built-in Lifecycle Script Configuration: Can be executed without using the run keyword
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+npm pkg set scripts.start="node src/index.js"        # Start the application
+npm pkg set scripts.stop="node src/stop.js"          # Executes the configured stop script
+npm pkg set scripts.restart="node src/index.js"      # Executes the configured restart script
+npm pkg set scripts.test="node --test"               # Executes the configured test script
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+// NPM Custom Script Configuration: require the run keyword and must be defined in the package.json file.
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+npm pkg set scripts.dev="node --watch src/index.js"  # Runs the application in development mode with auto-restart
+npm pkg set scripts.build="vite build"               # Creates an optimized production build
+npm pkg set scripts.preview="vite preview"           # Previews the production build locally
+npm pkg set scripts.lint="eslint ."                  # Checks code quality and coding standards
+npm pkg set scripts.format="prettier --write ."      # Formats the source code
+npm pkg set scripts.hi="node --watch src/index.js"   # Custom script
+
+# Removes generated or temporary files
+npm pkg set scripts.clean="node -e `"for(const p of ['audio','dist','temp']) require('node:fs').rmSync(p,{recursive:true,force:true})`""
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+// NPM Package Configuration Commands
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+npm pkg set version="1.0.0"                          # Set project version
+npm pkg set name="personal-ai-agent"                 # Set project name
+npm pkg set type="module"                            # Enable ES Modules
+npm pkg set main="src/index.js"                      # Set package entry point
+npm pkg set description="AI Agent"                   # Set project description
+npm pkg set author="Your Name"                       # Set author name
+npm pkg set license="MIT"                            # Set project license
+npm pkg set private=true --json                      # Prevent accidental publishing
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+// View and Delete Configuration
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+npm list                            # Lists installed packages and their dependency tree
+npm list --depth=0                  # Lists top-level installed packages and their versions
+npm list --omit=dev --depth=0       # Lists production dependencies, excluding devDependencies
+npm list --include=dev --depth=0    # Lists production and development dependencies
+npm list --global --depth=0         # Lists globally installed packages and their versions
+npm list --depth=1                  # Lists packages and their first-level dependencies
+npm list --all                      # Displays the complete installed dependency tree
+npm list react                      # Checks the installed version and dependency tree of React
+npm list --json                     # Displays installed packages in JSON format
+npm list --parseable                # Displays installed package paths
+
+npm ls --depth=0                    # Same as npm list --depth=0
+npm ls -g --depth=0                 # Same as npm list --global --depth=0
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+npm list react react-dom vite                   # Check React and Vite version
+npm outdated                                    # Check Outdated packages
+npm audit                                       # Checks Security vulnerabilities
+npm audit fix                                   # Fixes supported security vulnerabilities
+npm -v                                          # Displays the NPM version
+npm run                                         # View all Available scripts in simple formate
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+npm pkg get scripts                             # View all Available scripts in JSON formate
+npm pkg get                                     # View entire package.json
+npm pkg get scripts.dev                         # View a specific script
+npm pkg get devDependencies                     # Check Development dependencies
+npm pkg delete scripts.dev                      # Delete a specific script
+npm pkg delete scripts.hi                       # Delete a custom script
+npm pkg delete description                      # Delete project description
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+// Other Useful NPM Commands
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+npm init -y           # Initializes a Node.js project
+npm install           # Installs all project dependencies
+npm install express   # Installs a specific package
+npm uninstall express # Removes a specific package
+npm update            # Updates installed dependencies
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------
+node --watch          -  Automatic restart
+node --version        -  Check Node.js version
+node --inspect	      -  Enable Debugging
+node --env-file=.env  -  Environment variables load karna
+node --check	        -  Check JavaScript syntax check karna
+node --help	          -  Display Available commands dekhna
+
