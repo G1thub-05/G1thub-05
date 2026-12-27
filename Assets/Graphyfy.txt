@@ -1,0 +1,78 @@
+# ==============================================================================
+# GRAPHIFY COMPLETE SETUP GUIDE (WINDOWS + VS CODE)
+# Supports: OpenAI Codex, Claude Code, and Google Antigravity
+# ==============================================================================
+
+
+# ------------------------------------------------------------------------------
+# PART 1: ONE-TIME GLOBAL INSTALLATION (Run in any PowerShell / Terminal)
+# Skip this section if uv and graphifyy are already installed on your PC.
+# ------------------------------------------------------------------------------
+
+# 1. Install uv (automatically manages Python for you)
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh | iex"
+
+# 2. Refresh PATH in the current terminal session (no restart needed)
+$env:Path = "$HOME\.local\bin;$env:Path"
+
+# 3. Install Graphify globally using Python 3.12 (avoids C++ Build Tools errors on Windows)
+uv tool install --python 3.12 graphifyy
+
+
+# ------------------------------------------------------------------------------
+# PART 2: GLOBAL PLATFORM REGISTRATION (Run once for the AI tool(s) you use)
+# ------------------------------------------------------------------------------
+
+# [Option A] For OpenAI Codex:
+graphify install --platform codex
+
+# [Option B] For Claude Code:
+graphify install
+
+# [Option C] For Google Antigravity:
+graphify antigravity install
+
+
+# ------------------------------------------------------------------------------
+# PART 3: PROJECT-LEVEL SETUP (Run inside your Project Folder)
+# ------------------------------------------------------------------------------
+
+# Navigate to your project directory
+cd "D:\Refrasynth Merge"
+
+# [Option A] Configure Codex inside this project (creates .codex / AGENTS.md):
+graphify codex install
+
+# [Option B] Configure Claude Code inside this project (creates CLAUDE.md & hooks):
+graphify claude install
+
+# [Option C] Configure Antigravity inside this project (creates .agents rules/workflows):
+graphify antigravity install --project
+
+
+# ------------------------------------------------------------------------------
+# PART 4: GENERATE THE KNOWLEDGE GRAPH (Run inside your AI Chat Panel)
+# ------------------------------------------------------------------------------
+
+# For Codex Chat Panel (uses $ instead of /):
+# $graphify .
+
+# For Claude Code Chat Panel:
+# /graphify .
+
+# For Google Antigravity Chat Panel:
+# /graphify .
+
+
+# ------------------------------------------------------------------------------
+# PART 5: DAILY MAINTENANCE & GITIGNORE (Run in Project Terminal)
+# ------------------------------------------------------------------------------
+
+# Update the graph after modifying code:
+graphify . --update
+
+# Automatically update the graph on every Git commit:
+graphify hook install
+
+# Add this line to your .gitignore file so generated graph files stay local:
+# graphify-out/
