@@ -223,7 +223,7 @@ jobs:
 
       # 5. Generate the light-mode contribution streak card.
       - name: Generate Light Mode Streak
-        uses: zients/github-readme-streak-stats@v2
+        uses: DenverCoder1/github-readme-streak-stats@v1
         with:
           options: "user=G1thub-05&theme=default&hide_border=true&background=ffffff&ring=00c6ff&fire=0072ff&currStreakLabel=0072ff&sideNums=24292f&sideLabels=24292f&dates=6b7280&card_width=495&card_height=195&disable_animations=true"
           path: dist/Assets/Profile/github-streak-light.svg
@@ -231,7 +231,7 @@ jobs:
 
       # 6. Generate the dark-mode contribution streak card.
       - name: Generate Dark Mode Streak
-        uses: zients/github-readme-streak-stats@v2
+        uses: DenverCoder1/github-readme-streak-stats@v1
         with:
           options: "user=G1thub-05&theme=radical&hide_border=true&background=0d1117&ring=ff512f&fire=ff1744&currStreakLabel=ffffff&sideNums=ffffff&sideLabels=ffffff&dates=9ca3af&card_width=495&card_height=195&disable_animations=true"
           path: dist/Assets/Profile/github-streak-dark.svg
